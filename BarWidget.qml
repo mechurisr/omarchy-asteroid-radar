@@ -4,7 +4,8 @@ import qs.Ui
 
 // Bar pill: distance of the next close approach, turning the bar's active
 // colour when something will pass inside the Moon's orbit within two days.
-// Left click opens the radar, middle click refetches.
+// Hovering shows the next pass; left click opens the radar, middle click
+// refetches.
 BarWidget {
   id: root
   moduleName: "mechurisr.asteroid-radar"
@@ -66,7 +67,7 @@ BarWidget {
     bar: root.bar
     text: root.vertical ? "\uE26D" : (panelLoader.item ? panelLoader.item.label : "\uE26D")
     active: panelLoader.item ? panelLoader.item.alert : false
-    tooltipText: ""
+    tooltipText: panelLoader.item ? panelLoader.item.tooltip : ""
 
     onPressed: function(b) {
       if (b === Qt.MiddleButton) root.refresh()

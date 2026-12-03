@@ -110,6 +110,22 @@ Panel {
     return glyph + " " + nextApproach.distLd.toFixed(1) + "LD"
   }
 
+  // Bar tooltip: the next pass in words, so the distance can be read without
+  // opening the panel (and with iconOnly on, at all). The bar reads it when
+  // the pointer enters; empty while the panel is open.
+  readonly property string tooltip: {
+    if (opened) return ""
+    if (asteroids.length === 0) {
+      if (loading) return "Near-Earth asteroids: loading…"
+      if (lastError) return "Near-Earth asteroids: " + lastError
+      return "No approaches closer than " + maxDistLd + " LD"
+    }
+    var n = nextApproach
+    if (!n) return asteroids.length + " close approaches, all passed"
+    return "Next: " + n.name + " · " + Model.fmtLd(n.distLd)
+      + " (" + Model.fmtKm(n.distLd * Model.LD_KM) + ") · " + Model.fmtRelative(n.approachAt, now)
+  }
+
   // ------------------------------------------------------ panel lifecycle
 
   function open() { openFromHotkey() }

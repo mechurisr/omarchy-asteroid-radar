@@ -11,6 +11,7 @@ panel draws every pass in 3D around Earth and the Moon, and you can rotate it.
 - **Bar pill:** distance of the next close approach, e.g. `6.1LD`. It switches
   to the bar's active colour when something will pass inside the Moon's orbit
   within the next two days. Set `iconOnly` to show just the comet icon.
+  Hovering it shows the next pass: name, distance and when.
 - **3D radar:** Earth, the Moon's orbit, the direction of the Sun, and distance
   rings on the ecliptic plane. Each asteroid's track is drawn over the days
   around its approach: the part already travelled is faint, the part still to
